@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CookieBanned</title>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <span class="brand">Cookie<b>Banned</b></span>
+    <button id="openReport" class="link" type="button">Weekly report</button>
+    <div id="grade" class="grade" role="img"></div>
+    <p id="line" class="bubble"></p>
+  </header>
+
+  <main>
+    <section class="site">
+      <h1 id="host">One moment</h1>
+      <p id="score" class="score"></p>
+      <ul id="facts"></ul>
+    </section>
+
+    <section id="acts" class="acts hidden">
+      <button id="kick" type="button" class="red" title="Alt + Shift + K">Kick it out</button>
+      <button id="pause5" type="button">Pause 5 min</button>
+      <button id="pauseSite" type="button">Pause here</button>
+      <button id="resume" type="button" class="primary hidden">Back to work</button>
+      <p id="actNote" class="small muted">Still see a banner or a pop-up? Kick it out. If a page looks broken, give him a break.</p>
+    </section>
+
+    <div id="safetyCard" class="card safety hidden"></div>
+
+    <details id="watchersBox" class="card fold hidden">
+      <summary>Who was at the door <b id="watchCount"></b></summary>
+      <div id="watchers"></div>
+    </details>
+
+    <section class="stats" aria-label="Your totals">
+      <div><b id="statBanners">0</b><span>banners and pop-ups</span></div>
+      <div><b id="statAttempts">0</b><span>tracking attempts</span></div>
+      <div><b id="statTime">0s</b><span>saved, roughly</span></div>
+      <p class="rank"><strong id="rank"></strong><span class="bar"><i id="rankBar"></i></span><small id="rankNext"></small></p>
+    </section>
+
+
+    <details class="card fold settings">
+      <summary>Settings</summary>
+      <div>
+        <h2>Cookie banners</h2>
+        <div class="styles">
+          <label><input type="radio" name="consentMode" value="max"><span><b>Maximum privacy</b><small>Says no. A notice with nothing to choose is hidden if he knows it.</small></span></label>
+          <label><input type="radio" name="consentMode" value="balanced"><span><b>Clean pages</b><small>Says no if he can, and hides whatever is left.</small></span></label>
+          <label><input type="radio" name="consentMode" value="hide"><span><b>Just hide it</b><small>Hides banners without answering them.</small></span></label>
+        </div>
+        <h2>On the door</h2>
+        <div class="toggles">
+          <label title="Turns the cookie banner handling above on or off"><span>Handle cookie banners</span><input type="checkbox" id="enabled"><i class="sw"></i></label>
+          <label title="Stops analytics, social media and session recording"><span>Block trackers</span><input type="checkbox" id="blockTrackers"><i class="sw"></i></label>
+          <label title="Stops ad networks and hides leftover ad boxes"><span>Block ads</span><input type="checkbox" id="blockAds"><i class="sw"></i></label>
+          <label title="Newsletter boxes and other things that jump out at you"><span>Turn away newsletter pop-ups</span><input type="checkbox" id="popups"><i class="sw"></i></label>
+          <label title="Refuses 'allow notifications?' and 'sign in with Google' boxes unless you clicked something first"><span>Refuse uninvited requests</span><input type="checkbox" id="asks"><i class="sw"></i></label>
+          <label title="Mutes and fast-forwards YouTube ads and presses Skip. YouTube changes often, so this may need updates"><span>Skip YouTube ads</span><input type="checkbox" id="ytSkip"><i class="sw"></i></label>
+          <label title="Removes &quot;turn off your ad blocker&quot; walls"><span>Take down ad blocker walls</span><input type="checkbox" id="antiAdblock"><i class="sw"></i></label>
+          <label title="Sites can't tell when you switch to another tab"><span>Stop tab peeking</span><input type="checkbox" id="antiPeek"><i class="sw"></i></label>
+          <label title="Tells every site you opt out of having your data sold or shared (Global Privacy Control)"><span>&ldquo;Do not sell my data&rdquo; signal</span><input type="checkbox" id="gpc"><i class="sw"></i></label>
+          <label title="Removes tracking junk like utm_ and fbclid from links you open"><span>Cut the junk off links</span><input type="checkbox" id="cleanLinks"><i class="sw"></i></label>
+          <label title="Warns you about look-alike and known malware websites, and marks risky links"><span>Unsafe-site warnings</span><input type="checkbox" id="safety"><i class="sw"></i></label>
+          <label title="Downloads a public list of malware websites once a day. Nothing about your browsing is sent"><span>Download the malware list daily</span><input type="checkbox" id="safetyFeed"><i class="sw"></i></label>
+          <label title="Shows a small note on the page when a banner is handled"><span>Show the note in the corner</span><input type="checkbox" id="showToast"><i class="sw"></i></label>
+        </div>
+        <p class="small muted">Changes count from the next page you open.</p>
+      </div>
+    </details>
+
+    <details id="proBox" class="card fold pro hidden">
+      <summary>What Pro adds</summary>
+      <div>
+        <ul id="proList"></ul>
+        <p class="small muted">Pro is coming to the Chrome Web Store. This copy is the free one, with everything on this page and nothing locked.</p>
+      </div>
+    </details>
+
+    <footer class="small muted">
+      <p><button id="report" class="link" type="button">Report a miss</button> <a id="about" class="hidden" target="_blank" rel="noopener">Website</a> <a href="licenses.html" target="_blank">Credits</a> <span id="ver"></span></p>
+      <p>Grades, risks and totals are estimates, based on the trackers he recognises.</p>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="safety-core.js"></script>
+  <script src="cast.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
