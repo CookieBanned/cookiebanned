@@ -1,0 +1,34 @@
+/* The look every CookieBanned page shares: velvet, gold and cream. The fonts are in /fonts (SIL Open Font License 1.1). */
+@font-face { font-family: "Bagel Fat One"; font-weight: 400; src: url(fonts/BagelFatOne-400.woff2) format("woff2"); }
+@font-face { font-family: "Dela Gothic One"; font-weight: 400; src: url(fonts/DelaGothicOne-400.woff2) format("woff2"); }
+@font-face { font-family: Rubik; font-weight: 400; src: url(fonts/Rubik-400.woff2) format("woff2"); }
+@font-face { font-family: Rubik; font-weight: 500; src: url(fonts/Rubik-500.woff2) format("woff2"); }
+@font-face { font-family: Rubik; font-weight: 700; src: url(fonts/Rubik-700.woff2) format("woff2"); }
+@font-face { font-family: Rubik; font-weight: 800; src: url(fonts/Rubik-800.woff2) format("woff2"); }
+:root {
+  color-scheme: light;
+  --velvet: #8f1230; --deep: #5a0a1f; --lit: #b8142f; --night: #33030f; --cream: #fff3e2; --cream2: #f0d9bd; --ink: #21151b;
+  --gold: #f5b83d; --gold2: #a96f0d; --soft: #6b4f58; --good: #17803f; --line: #ecd8bf;
+  --fat: "Bagel Fat One", Rubik, "Arial Black", sans-serif; --ui: Rubik, "Segoe UI", system-ui, sans-serif;
+  --folds: repeating-linear-gradient(90deg, #5f081d 0, #8f1230 28px, #981434 44px, #5f081d 72px);
+}
+* { box-sizing: border-box; min-width: 0; }
+.hidden, [hidden] { display: none !important; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.5 var(--ui); }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--fat); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+b { font-weight: 700; } a { color: var(--lit); }
+button, input, textarea { font: inherit; color: inherit; }
+button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 7px 16px 8px; border: 0; border-radius: 12px; background: var(--cream2); color: var(--ink); font: 700 15px/1.15 var(--ui); text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 #d3b48f; transition: transform .07s, box-shadow .07s, background .12s; }
+button:hover, .btn:hover { background: #f7e4cb; } button:active, .btn:active { transform: translateY(3px); box-shadow: none; } button:disabled { opacity: .45; cursor: default; }
+button.primary, .btn.primary { background: var(--gold); box-shadow: 0 3px 0 var(--gold2); } button.primary:hover, .btn.primary:hover { background: #ffc956; } button.primary:active, .btn.primary:active { box-shadow: none; }
+button.red, .btn.red { background: var(--lit); color: #fff; box-shadow: 0 3px 0 #6d0a22; } button.red:hover, .btn.red:hover { background: #cc1c39; }
+button.link { min-height: 0; padding: 0; background: none; box-shadow: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; } button.link:active { transform: none; }
+:focus-visible { outline: 3px solid #1f6bff; outline-offset: 2px; }
+.muted { color: var(--soft); } .small { font-size: 13.5px; line-height: 1.42; }
+/* on and off switches */
+.toggles label { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; cursor: pointer; font-size: 14.5px; line-height: 1.3; }
+.toggles label + label { border-top: 2px dotted var(--line); } .toggles input { position: absolute; opacity: 0; right: 0; width: 44px; height: 26px; margin: 0; cursor: pointer; }
+.sw { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: #b9a3a9; transition: background .15s; } .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.toggles input:checked + .sw { background: var(--good); } .toggles input:checked + .sw::after { transform: translateX(18px); } .toggles input:focus-visible + .sw { outline: 3px solid #1f6bff; outline-offset: 2px; } .toggles input:disabled + .sw { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
